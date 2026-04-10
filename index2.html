@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mastermind's Gambit - Player 001</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Roboto+Mono&display=swap');
+        body, html { margin: 0; padding: 0; font-family: 'Roboto Mono', monospace; height: 100%; overflow: hidden; background: #1a1a1d; color: #aaa; }
+        
+        /* Particle Background */
+        #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+        /* General UI Styles */
+        #main-container { position: relative; z-index: 2; height: 100%; display: flex; justify-content: center; align-items: center; }
+
+        /* Phase 1: Enhanced Clinical UI (Cyan/Dark Slate) */
+        #clinical-ui {
+            border: 2px solid #39ff14; padding: 40px; background: rgba(0,0,0,0.85);
+            transform: scale(1);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4), inset 0 0 10px rgba(57, 255, 20, 0.2);
+            text-align: left;
+        }
+        .file-header { font-weight: bold; font-size: 1.2rem; color: #fff; text-transform: uppercase; }
+        .data-label { color: #888; }
+        
+        /* Flickering neon "Bloody Red" status */
+        .status-red { 
+            color: #8b0000; font-weight: bold; font-size: 1.1rem;
+            text-shadow: 0 0 8px #8b0000, 0 0 15px #ff0000;
+            animation: flicker 2s infinite; 
+        }
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.3; }
+        }
+
+        .trigger-hold { cursor: pointer; color: #fff; user-select: none; transition: 0.3s; text-decoration: underline; }
+        .trigger-hold:hover { color: #39ff14; text-shadow: 0 0 10px #39ff14; }
+
+        /* Phase 3: Enhanced Golden Mastermind UI (Midnight Blue/Gold) */
+        #mastermind-ui {
+            position: absolute; display: none; text-align: center; color: #d4af37;
+            background: rgba(0,0,0,0.98); 
+            padding: 50px 70px; border: 3px solid #d4af37;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.6);
+            z-index: 10;
+        }
+        h1.gold-text { 
+            font-size: 4rem; text-transform: uppercase; letter-spacing: 18px; 
+            font-family: 'Cinzel', serif; text-shadow: 0 0 25px #d4af37; 
+            margin-bottom: 0px; margin-top: 10px;
+        }
+        .vip-access { 
+            border: 1px solid #d4af37; padding: 5px 20px; 
+            letter-spacing: 5px; font-size: 0.9rem; color: #d4af37cc; 
+            display: inline-block; margin-bottom: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="main-container">
+        
+        <div id="clinical-ui">
+            <p class="file-header">STATUS REPORT :: FILE_001</p>
+            <p><span class="data-label">NAME:</span> OH IL-NAM</p>
+            <p><span class="data-label">PLAYER DESIGNATION:</span> 001</p>
+            <p><span class="data-label">LAST DETECTED BPM:</span> <span class="trigger-hold" id="secret-trigger">0</span></p>
+            <p><span class="data-label">CURRENT STATUS:</span> <span class="status-red">ELIMINATED</span></p>
+            <p style="font-size: 0.8rem; color: #555; margin-top:25px;">[SECURE HOLD BPM FOR 1S TO SYNC LIFE DATA]</p>
+        </div>
+
+        <div id="mastermind-ui">
+            <div class="vip-access">VIP ACCESS GRANTED</div>
+            <h1 class="gold-text">HOST</h1>
+            <p style="letter-spacing: 3px; font-size: 1.1rem; color: #d4af37ee;">Island Control: ONLINE</p>
+            <p style="font-size: 0.8rem; color: #d4af37aa; margin-top: 30px;">"Life is a game. There is no spectator."</p>
+        </div>
+    </div>
+
+    <script>
+        // Phase 1: Init Clinical Particles (Atmospheric Cyan Dust)
+        particlesJS("particles-js", {
+            particles: { number: { value: 60 }, color: { value: "#39ff14" }, shape: { type: "circle" }, opacity: { value: 0.2 }, size: { value: 1.5 }, move: { speed: 0.8 } }
+        });
+
+        // Trigger Configuration (Long Hold)
+        const trigger = document.getElementById('secret-trigger');
+        const clinical = document.getElementById('clinical-ui');
+        const mastermind = document.getElementById('mastermind-ui');
+        let timer;
+
+        // Mouse Hold Events
+        trigger.addEventListener('mousedown', startTimer);
+        trigger.addEventListener('mouseup', stopTimer);
+        trigger.addEventListener('mouseleave', stopTimer);
+        
+        // Touch Hold Events
+        trigger.addEventListener('touchstart', startTimer);
+        trigger.addEventListener('touchend', stopTimer);
+
+        function startTimer() { timer = setTimeout(executeReveal, 1000); }
+        function stopTimer() { clearTimeout(timer); }
+
+        // Phase 3: The Reveal (Visual Drama & Color Switch)
+        function executeReveal() {
+            // Implode Clinical UI (Cyan elements fade)
+            gsap.to(clinical, {
+                duration: 1, scale: 0, opacity: 0, ease: "back.in(1.7)",
+                onComplete: () => {
+                    clinical.style.display = 'none';
+                    mastermind.style.display = 'block';
+                    
+                    // Switch to GOLD VIP Background & Particles (Gold Starburst)
+                    particlesJS("particles-js", {
+                        particles: { 
+                            number: { value: 250 }, color: { value: "#d4af37" }, 
+                            shape: { type: "star" }, opacity: { value: 0.9 }, 
+                            size: { value: 2 }, move: { speed: 9, direction: "none", out_mode: "out" } 
+                        }
+                    });
+
+                    // Reveal VIP Dashboard (Gold on Midnight Blue)
+                    gsap.from(mastermind, { duration: 2, opacity: 0, y: -50, ease: "elastic.out(1, 0.4)" });
+                    gsap.to(mastermind, { duration: 1.5, boxShadow: "0 0 150px rgba(212, 175, 55, 1)", repeat: -1, yoyo: true });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
